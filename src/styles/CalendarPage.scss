@@ -1,0 +1,29 @@
+.calendar-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  
+  .calendar-section {
+    .calendar-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      
+      h2 {
+        margin: 0;
+      }
+      
+      .action-buttons {
+        display: flex;
+        gap: 10px;
+      }
+    }
+    
+    .selection-summary {
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  }
+}

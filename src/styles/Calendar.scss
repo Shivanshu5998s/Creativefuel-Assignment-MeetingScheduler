@@ -1,0 +1,131 @@
+.calendar {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  
+  .calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    
+    .calendar-btn {
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      
+      &:hover {
+        background-color: #e9ecef;
+      }
+    }
+  }
+  
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    
+    .calendar-weekday {
+      text-align: center;
+      font-weight: bold;
+      padding: 10px 0;
+      border-bottom: 1px solid #e9ecef;
+    }
+    
+    .calendar-day {
+      min-height: 100px;
+      padding: 8px;
+      border: 1px solid #e9ecef;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      
+      &:hover {
+        background-color: #f8f9fa;
+      }
+      
+      &.faded {
+        opacity: 0.4;
+      }
+      
+      &.today {
+        border-color: #4caf50;
+        
+        .calendar-day-header span {
+          background-color: #4caf50;
+          color: white;
+        }
+      }
+      
+      &.selected {
+        border-color: #2196f3;
+        background-color: rgba(33, 150, 243, 0.1);
+        
+        .calendar-day-header .selected-indicator {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background-color: #2196f3;
+        }
+      }
+      
+      .calendar-day-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        
+        span {
+          display: inline-block;
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          text-align: center;
+          line-height: 24px;
+        }
+      }
+      
+      .calendar-day-meetings {
+        margin-top: 5px;
+        
+        .meeting-count {
+          display: block;
+          font-size: 0.8rem;
+          color: #555;
+          margin-bottom: 5px;
+        }
+        
+        .meeting-classes {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 3px;
+          
+          .meeting-class-tag {
+            font-size: 0.7rem;
+            padding: 2px 4px;
+            border-radius: 3px;
+            background-color: #e9ecef;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 60px;
+            
+            &.more {
+              background-color: #dee2e6;
+            }
+          }
+        }
+      }
+    }
+  }
+}
